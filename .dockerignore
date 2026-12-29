@@ -1,0 +1,13 @@
+.env
+.env.*
+.git
+.venv
+web/node_modules
+web/.next
+__pycache__
+*.py[cod]
+artifacts/
+generated_assets/
+uploads/
+tmp/
+SECURITY-REVIEW.md

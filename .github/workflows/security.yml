@@ -1,0 +1,49 @@
+name: Security & Test Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run Ruff lint
+        run: ruff check src tests --select F401,F841,F821,I001,UP012
+      - name: Run Pytest
+        run: pytest -v
+
+  dependency-and-container-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install & run pip-audit
+        run: |
+          python -m pip install pip-audit
+          python -m pip install -e .
+          pip-audit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Run npm audit (web)
+        run: npm --prefix web audit --audit-level=high
+      - name: Trivy config & IaC scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: HIGH,CRITICAL
+          exit-code: "1"

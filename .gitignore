@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Databases, Storage & Generated Campaign Media
+*.db
+*.sqlite
+*.sqlite3
+artifacts/
+generated_assets/
+uploads/
+tmp/
+*.tmp
+
+# Next.js / Frontend (web/)
+web/node_modules/
+web/.next/
+web/out/
+web/build/
+web/.env*.local
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Logs, OS, Local Docs & IDE
+*.log
+logs/
+docs/
+SECURITY-REVIEW.md
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.gemini/
